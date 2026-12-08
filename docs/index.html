@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreetVR · 桂林街道改造 VR 评价</title>
+  <meta name="description" content="生成式 AI 辅助街道改造：真实街景 360° 全景与现状/改造后对照。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">CLAWSGO SCIENCE · RESEARCH PROTOTYPE</p>
+    <h1>StreetVR</h1>
+    <p class="lede">生成式 AI 辅助街道改造<br>从基地诊断到沉浸式评价</p>
+    <p class="meta">桂林 · 老城街道 · 2026</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>真实街景 · 360°</h2>
+    </div>
+    <p class="caption">拖动画面环视，滚轮缩放。网页版使用 4096×2048 降采样全景；Unity 工程内为 7680×3840。</p>
+    <div class="pano-shell">
+      <canvas id="pano"></canvas>
+      <div id="pano-loading">正在加载全景…</div>
+      <div class="pano-hint">拖动环视 · 滚轮缩放</div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>现状 / 改造后</h2>
+    </div>
+    <p class="caption">同一机位的 AI 概念对照。拖动滑块，查看街道改造前后的差异。</p>
+    <div class="compare" id="compare">
+      <img src="after.jpg" alt="改造后" class="after">
+      <img src="before.jpg" alt="现状" class="before">
+      <div class="tag left">现状</div>
+      <div class="tag right">改造后</div>
+      <input id="slider" type="range" min="0" max="100" value="50" aria-label="改造前后对比">
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>方法与工程</h2>
+    </div>
+    <div class="cards">
+      <article>
+        <h3>生成</h3>
+        <p>以现状街景为条件，用扩散模型生成同机位的改造方案。ControlNet 约束建筑界面、行道树与街道尺度，避免生成结果“好看但不可建”。</p>
+      </article>
+      <article>
+        <h3>评价</h3>
+        <p>把方案放回 360° 全景或 VR 场景，用 SD 量表、偏好排序与眼动记录被试的感知反应，评价结果回流到下一轮生成。</p>
+      </article>
+      <article>
+        <h3>工程</h3>
+        <p>Unity 6000.3 LTS · OpenXR · XR Interaction Toolkit · 8K 等距柱状全景 · 桌面鼠标环视兜底。</p>
+      </article>
+    </div>
+    <p class="repo">源码与工程：<a href="https://github.com/zzzzzzk99/streetvr">github.com/zzzzzzk99/streetvr</a></p>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <p>StreetVR · 生成式 AI 街道改造研究原型</p>
+  <p>ClawsGO Science Agent</p>
+</footer>
+
+<script src="viewer.js"></script>
+</body>
+</html>
